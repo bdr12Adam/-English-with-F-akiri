@@ -9,9 +9,149 @@
 <link rel="icon" type="image/png" href="english-school-hand-drawn-flat-logo-template_10918372.png">
 
     <style>
+              * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            color: #333;
+            background: #fafafa;
+            line-height: 1.7;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.15);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: auto;
+            padding: 0 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            z-index: 1001;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            transition: 0.3s ease;
+        }
+
+        .nav-links a {
+            color: white;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+            transform: scale(1.1);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            width: 28px;
+            height: 3px;
+            background: white;
+            border-radius: 3px;
+            transition: 0.3s ease;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(8px, 8px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(8px, -8px);
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .hamburger {
+                display: flex;
+            }
+
+            nav {
+                position: relative;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: linear-gradient(135deg, #667eea, #764ba2);
+                flex-direction: column;
+                gap: 0;
+                padding: 0;
+                max-height: 0;
+                overflow: hidden;
+                box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+                transition: max-height 0.3s ease, padding 0.3s ease;
+            }
+
+            .nav-links.active {
+                max-height: 600px;
+                padding: 1rem 0;
+            }
+
+            .nav-links li {
+                width: 100%;
+                text-align: center;
+                padding: 1rem 0;
+                border-bottom: 1px solid rgba(255,255,255,0.1);
+            }
+
+            .nav-links li:last-child {
+                border-bottom: none;
+            }
+
+            .nav-links a {
+                display: block;
+                font-size: 1.2rem;
+            }
+        }
+        
+.hover-scale {
+  transition: all 0.5s ease-in-out;
+  transform-origin: center;
+}
+
 .hover-scale:hover {
-  transform: translateY(-5px);
-  transition: transform 0.3s ease;
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 15px 30px rgb(27, 32, 55);
 }
 </style>
 </head>
@@ -19,26 +159,27 @@
 <body>
 
     <!-- HEADER -->
-    <header>
-    <nav>
-        <div class="logo">🎓 English with F-akiri</div>
+   <header>
+        <nav>
+            <div class="logo">🎓 English with EL F-akri</div>
 
-        <ul class="nav-links">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#services">Services</a></li>
-            <li><a href="#practice">Practice</a></li>
-            <li><a href="#contact">Contact</a></li>
-            <li><a href="#Why Learn English">Why Learn English?</a></li>
-        </ul>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#practice">Practice</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#Why Learn English">Why Learn English?</a></li>
+                 <li><a href="#review">Review</a></li>
+            </ul>
 
-        <div class="hamburger">
-            <span></span>
-            <span></span>
-            <span></span>
-        </div>
-    </nav>
-</header>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
 
     <!-- HERO -->
     <section class="hero" id="home">
@@ -58,14 +199,14 @@
 
             <!-- Teacher Photo -->
             <div class="about-image">
-                <div class="teacher-photo">👩‍🏫</div>
+                <div class="teacher-photo">👨‍🏫</div>
             </div>
 
             <!-- Text -->
             <div class="about-text">
                 <h2>About Me</h2>
 
-              <p>Hello! I'm <strong>Teacher Fakiri</strong>, a passionate English instructor with more than 8 years of experience helping students achieve their language goals. My teaching journey began after completing my Master’s degree in English Literature and earning my TESOL certification.</p>
+              <p>Hello! I'm <strong>Teacher  EL F-akri abdennaji</strong>, a passionate English instructor with more than 8 years of experience helping students achieve their language goals. My teaching journey began after completing my Master’s degree in English Literature and earning my TESOL certification.</p>
 
 <p>I believe that learning English should be enjoyable, practical, and motivating. I always create a friendly and supportive environment where students feel confident to speak, practice, and make mistakes — because that’s the best way to learn!</p>
 
@@ -80,7 +221,7 @@
 
                     <div class="credential-item">
                         <h4>⏱️ Experience</h4>
-                        <p>8+ Years Teaching<br>500+ Students Taught</p>
+                        <p>13+ Years Teaching<br>1000+ Students Taught</p>
                     </div>
 <div class="card">
             <div class="card-icon">📝</div>
@@ -319,7 +460,114 @@
   </div>
 </section>
 
+<section class="testimonials-section" id="review">
+        <div class="container">
+            <h2 class="section-title">What My Students Say</h2>
+            <p class="section-subtitle">Real feedback from real students who achieved their English goals</p>
 
+            <div class="row g-4">
+
+                <!-- Testimonial 1 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="testimonial-card">
+                        <div class="student-avatar">💻</div>
+                        <div class="rating">⭐⭐⭐⭐⭐</div>
+                        <h4 class="student-name">Adam Bendraoui</h4>
+                        <p class="student-info">computer science, Mohammedia</p>
+                        <p class="testimonial-text">
+                            Teacher  Teacher Fakri has greatly improved my communication skills in English.  Teacher Fakri has significantly improved my English communication skills for programming. I can now explain technical concepts clearly, collaborate with international teams, and present my projects with confidence. Highly recommended!
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="testimonial-card">
+                        <div class="student-avatar">👩‍🎓</div>
+                        <div class="rating">⭐⭐⭐⭐⭐</div>
+                        <h4 class="student-name">Sarah Benali</h4>
+                        <p class="student-info">University Student, Rabat</p>
+                        <p class="testimonial-text">
+                            I passed my IELTS exam with a 8.5 score thanks to Teacher Fakiri's excellent preparation methods. Her teaching style is clear, engaging, and effective!
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="testimonial-card">
+                        <div class="student-avatar">👨‍💻</div>
+                        <div class="rating">⭐⭐⭐⭐⭐</div>
+                        <h4 class="student-name">Youssef Alami</h4>
+                        <p class="student-info">Software Engineer, Mohammedia</p>
+                        <p class="testimonial-text">
+                            The conversation classes are amazing! My speaking skills improved significantly in just 3 months. Teacher Fakri creates a comfortable learning environment.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Testimonial 4 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="testimonial-card">
+                        <div class="student-avatar">👩‍⚕️</div>
+                        <div class="rating">⭐⭐⭐⭐⭐</div>
+                        <h4 class="student-name">Fatima Zahra</h4>
+                        <p class="student-info">Medical Student, Casablanca</p>
+                        <p class="testimonial-text">
+                            The personalized lessons matched my learning pace perfectly. Teacher Fakri is patient, professional, and truly cares about student success.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Testimonial 5 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="testimonial-card">
+                        <div class="student-avatar">👨‍🏫</div>
+                        <div class="rating">⭐⭐⭐⭐⭐</div>
+                        <h4 class="student-name">Karim Bouazza</h4>
+                        <p class="student-info">High School Teacher, Mohammedia</p>
+                        <p class="testimonial-text">
+                            Excellent grammar explanations and practical exercises. I can now teach my students more effectively. Thank you for your dedication!
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Testimonial 6 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="testimonial-card">
+                        <div class="student-avatar">👩‍💼</div>
+                        <div class="rating">⭐⭐⭐⭐⭐</div>
+                        <h4 class="student-name">Nadia Idrissi</h4>
+                        <p class="student-info">Marketing Manager, Rabat</p>
+                        <p class="testimonial-text">
+                            Professional, flexible, and result-oriented. Teacher Fakri helped me advance my career with better English communication skills.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Statistics -->
+            <div class="stats-container">
+                <div class="stat-item">
+                    <span class="stat-number">500+</span>
+                    <p class="stat-label">Happy Students</p>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">13+</span>
+                    <p class="stat-label">Years Teaching</p>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">95%</span>
+                    <p class="stat-label">Success Rate</p>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">5★</span>
+                    <p class="stat-label">Average Rating</p>
+                </div>
+            </div>
+        </div>
+    </section>
     <!-- FOOTER -->
   <!-- Footer -->
 <footer class="bg-dark text-light pt-5 pb-3">
@@ -328,8 +576,9 @@
 
       <!-- Column 1: About / Logo -->
       <div class="col-md-4 mb-4">
-        <h5 class="mb-3">English with F-akiri</h5>
-        <p>Learn English effectively and confidently with our courses and resources.</p>
+        <h5 class="mb-3">🎓 English with EL F-akri</h5>
+        <p>Learn English effectively and confidently with our courses and resources. <br>Transform your English skills with expert teaching and personalized learning experiences. <br>
+        Master English with confidence through personalized lessons, expert guidance, and proven teaching methods tailored to your goals. </p>
       </div>
 
       <!-- Column 2: Contact -->
@@ -343,28 +592,15 @@
         </p>
       </div>
 
-      <!-- Column 3: Social / Links -->
-      <div class="col-md-4 mb-4">
-        <h5 class="mb-3">Follow Us</h5>
-        <a href="https://www.facebook.com" target="_blank" class="text-light me-3 footer-link">
-          <i class="fab fa-facebook fa-lg"></i>
-        </a>
-        <a href="https://www.instagram.com" target="_blank" class="text-light me-3 footer-link">
-          <i class="fab fa-instagram fa-lg"></i>
-        </a>
-        <a href="https://www.linkedin.com" target="_blank" class="text-light footer-link">
-          <i class="fab fa-linkedin fa-lg"></i>
-        </a>
-      </div>
 
-    </div>
+      
 
     <!-- Divider -->
     <hr class="border-secondary">
 
     <!-- Copyright -->
     <div class="text-center">
-      <p class="mb-0">&copy; 2024 English with F-akiri. All rights reserved.</p>
+      <p class="mb-0">&copy; 2024 English with EL F-akri abdennaji. All rights reserved.</p>
     </div>
   </div>
 </footer>

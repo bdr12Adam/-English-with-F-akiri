@@ -36,13 +36,18 @@ const vocabulary = [
 
         loadWord();
 
+ const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        const links = document.querySelectorAll('.nav-links a');
 
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
 
-   emailjs.init("YOUR_PUBLIC_KEY"); // remplace par ta clé publique EmailJS
-
-   document.getElementById('contact-form').addEventListener('submit', function(event) {
-      event.preventDefault();
-      emailjs.sendForm('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', this)
-         .then(() => alert('Message sent!'))
-         .catch(err => alert(JSON.stringify(err)));
-   });
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('active');
+            });
+        });
